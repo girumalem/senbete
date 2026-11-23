@@ -41,3 +41,13 @@ Amharic device voice if there is one or else an English-voice respelling, and Ge
 3. Run `node tools/autoplay.js http://localhost:8000 <id>` to check every page can be finished.
 
 Holy images and all Amharic and Ge'ez text are to be reviewed by clergy before publishing.
+
+## YouTube videos
+
+`tools/video/record.js` turns a built lesson into a 1920x1080 MP4 for YouTube: the lesson plays itself in a headless browser
+(a finger taps and drags, quiz questions get a 5 second "Pause and answer!"), the recorded narration clips are mixed in at the
+moments they are spoken, and the app's own sound effects are rendered alongside. It also writes captions (.srt), a 1280x720
+thumbnail and a title/description with chapters. Nothing is synthesized; lines without a recording stay silent with a caption.
+
+    python3 -m http.server 8765 &
+    node tools/video/record.js http://localhost:8765 L1-oct4 /path/to/videos
